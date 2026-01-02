@@ -74,15 +74,15 @@ Goal: Enable users to update the status of tasks to mark them as complete/incomp
 
 Independent Test: Can be fully tested by adding a task, changing its status, and verifying the status update persists.
 
-- [ ] T026 [P] [US3] Create CLI argument parsing for 'complete' and 'incomplete' commands in src/todo_app/cli/cli.py
-- [ ] T027 [P] [US3] Implement mark_complete method in TodoService with validation
-- [ ] T028 [P] [US3] Implement mark_incomplete method in TodoService with validation
-- [ ] T029 [P] [US3] Create CLI handlers for 'complete' and 'incomplete' commands
-- [ ] T030 [P] [US3] Add error handling for invalid task IDs in status commands
-- [ ] T031 [P] [US3] Create unit tests for status update functionality in tests/unit/services/test_task_service.py
-- [ ] T032 [P] [US3] Create integration tests for 'complete' and 'incomplete' CLI commands in tests/integration/test_cli.py
-- [ ] T033 [P] [US3] Test acceptance scenario 1: `python todo.py complete 1` changes task 1 status to "complete"
-- [ ] T034 [P] [US3] Test acceptance scenario 2: `python todo.py incomplete 2` changes task 2 status to "incomplete"
+- [X] T026 [P] [US3] Create CLI argument parsing for 'complete' and 'incomplete' commands in src/todo_app/cli/cli.py
+- [X] T027 [P] [US3] Implement mark_complete method in TodoService with validation
+- [X] T028 [P] [US3] Implement mark_incomplete method in TodoService with validation
+- [X] T029 [P] [US3] Create CLI handlers for 'complete' and 'incomplete' commands
+- [X] T030 [P] [US3] Add error handling for invalid task IDs in status commands
+- [X] T031 [P] [US3] Create unit tests for status update functionality in tests/unit/services/test_task_service.py
+- [X] T032 [P] [US3] Create integration tests for 'complete' and 'incomplete' CLI commands in tests/integration/test_cli.py
+- [X] T033 [P] [US3] Test acceptance scenario 1: `python todo.py complete 1` changes task 1 status to "complete"
+- [X] T034 [P] [US3] Test acceptance scenario 2: `python todo.py incomplete 2` changes task 2 status to "incomplete"
 
 ## Phase 6: [US4] Update Task Details
 
@@ -90,14 +90,14 @@ Goal: Enable users to modify the title or description of existing tasks
 
 Independent Test: Can be fully tested by adding a task, updating its details, and verifying the changes are reflected.
 
-- [ ] T035 [P] [US4] Create CLI argument parsing for 'update' command in src/todo_app/cli/cli.py
-- [ ] T036 [P] [US4] Implement update_task method in TodoService with validation
-- [ ] T037 [P] [US4] Create CLI handler for 'update' command that handles partial updates
-- [ ] T038 [P] [US4] Add validation for update parameters and error handling
-- [ ] T039 [P] [US4] Create unit tests for update functionality in tests/unit/services/test_task_service.py
-- [ ] T040 [P] [US4] Create integration tests for 'update' CLI command in tests/integration/test_cli.py
-- [ ] T041 [P] [US4] Test acceptance scenario 1: `python todo.py update 1 "New title" "New description"` updates both title and description
-- [ ] T042 [P] [US4] Test acceptance scenario 2: `python todo.py update 1 "New title"` updates only title, keeps original description
+- [X] T035 [P] [US4] Create CLI argument parsing for 'update' command in src/todo_app/cli/cli.py
+- [X] T036 [P] [US4] Implement update_task method in TodoService with validation
+- [X] T037 [P] [US4] Create CLI handler for 'update' command that handles partial updates
+- [X] T038 [P] [US4] Add validation for update parameters and error handling
+- [X] T039 [P] [US4] Create unit tests for update functionality in tests/unit/services/test_task_service.py
+- [X] T040 [P] [US4] Create integration tests for 'update' CLI command in tests/integration/test_cli.py
+- [X] T041 [P] [US4] Test acceptance scenario 1: `python todo.py update 1 "New title" "New description"` updates both title and description
+- [X] T042 [P] [US4] Test acceptance scenario 2: `python todo.py update 1 "New title"` updates only title, keeps original description
 
 ## Phase 7: [US5] Delete Tasks
 
@@ -105,13 +105,13 @@ Goal: Enable users to remove tasks from their todo list
 
 Independent Test: Can be fully tested by adding a task, deleting it, and verifying it no longer appears in the list.
 
-- [ ] T043 [P] [US5] Create CLI argument parsing for 'delete' command in src/todo_app/cli/cli.py
-- [ ] T044 [P] [US5] Implement delete_task method in TodoService with validation
-- [ ] T045 [P] [US5] Create CLI handler for 'delete' command
-- [ ] T046 [P] [US5] Add error handling for invalid task IDs in delete command
-- [ ] T047 [P] [US5] Create unit tests for delete functionality in tests/unit/services/test_task_service.py
-- [ ] T048 [P] [US5] Create integration tests for 'delete' CLI command in tests/integration/test_cli.py
-- [ ] T049 [P] [US5] Test acceptance scenario 1: `python todo.py delete 1` removes task 1 from system
+- [X] T043 [P] [US5] Create CLI argument parsing for 'delete' command in src/todo_app/cli/cli.py
+- [X] T044 [P] [US5] Implement delete_task method in TodoService with validation
+- [X] T045 [P] [US5] Create CLI handler for 'delete' command
+- [X] T046 [P] [US5] Add error handling for invalid task IDs in delete command
+- [X] T047 [P] [US5] Create unit tests for delete functionality in tests/unit/services/test_task_service.py
+- [X] T048 [P] [US5] Create integration tests for 'delete' CLI command in tests/integration/test_cli.py
+- [X] T049 [P] [US5] Test acceptance scenario 1: `python todo.py delete 1` removes task 1 from system
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 

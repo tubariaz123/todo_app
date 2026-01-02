@@ -388,3 +388,269 @@ class TestCLICompleteIncompleteCommand:
         tasks = service.get_all_tasks()
         assert tasks[1].id == 2
         assert tasks[1].status == "incomplete"
+
+
+class TestCLIUpdateCommand:
+    """Test cases for the 'update' CLI command."""
+
+    def test_update_task_title_only(self):
+        """Test updating only the title of a task."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title', 'Original Description'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['update', '1', 'New Title'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 updated successfully"
+
+        # Verify the task was updated
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].title == "New Title"
+        assert tasks[0].description == "Original Description"  # Should remain unchanged
+        assert tasks[0].status == "incomplete"  # Should remain unchanged
+
+    def test_update_task_description_only(self):
+        """Test updating only the description of a task."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title', 'Original Description'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['update', '1', 'Original Title', 'New Description'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 updated successfully"
+
+        # Verify the task was updated
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].title == "Original Title"  # Should remain unchanged
+        assert tasks[0].description == "New Description"
+        assert tasks[0].status == "incomplete"  # Should remain unchanged
+
+    def test_update_task_both_title_and_description(self):
+        """Test updating both title and description of a task."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title', 'Original Description'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['update', '1', 'New Title', 'New Description'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 updated successfully"
+
+        # Verify the task was updated
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].title == "New Title"
+        assert tasks[0].description == "New Description"
+        assert tasks[0].status == "incomplete"  # Should remain unchanged
+
+    def test_update_task_not_exists(self):
+        """Test updating a task that doesn't exist."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['update', '999', 'New Title'])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "Task with ID 999 not found" in error_output
+
+    def test_update_task_invalid_title(self):
+        """Test updating a task with an invalid title."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['update', '1', ''])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "Error updating task" in error_output
+
+    def test_update_task_no_fields_provided(self):
+        """Test updating a task without providing any fields."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['update', '1'])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "At least one field (title or description) must be provided for update" in error_output
+
+    def test_update_acceptance_scenario_1(self):
+        """Test acceptance scenario 1: `python todo.py update 1 "New title" "New description"` updates both title and description."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title', 'Original Description'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['update', '1', 'New title', 'New description'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 updated successfully"
+
+        # Verify both title and description were updated
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].title == "New title"
+        assert tasks[0].description == "New description"
+
+    def test_update_acceptance_scenario_2(self):
+        """Test acceptance scenario 2: `python todo.py update 1 "New title"` updates only title, keeps original description."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Original Title', 'Original Description'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['update', '1', 'New title'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 updated successfully"
+
+        # Verify only title was updated, description remains unchanged
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].title == "New title"
+        assert tasks[0].description == "Original Description"  # Should remain unchanged
+
+
+class TestCLIDeleteCommand:
+    """Test cases for the 'delete' CLI command."""
+
+    def test_delete_task_exists(self):
+        """Test deleting a task that exists."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['delete', '1'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 deleted successfully"
+
+        # Verify the task was deleted
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 0
+
+    def test_delete_task_not_exists(self):
+        """Test deleting a task that doesn't exist."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['delete', '999'])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "Task with ID 999 not found" in error_output
+
+    def test_delete_task_multiple_tasks(self):
+        """Test deleting a task when multiple tasks exist."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add multiple tasks
+        cli.run(['add', 'Task 1'])
+        cli.run(['add', 'Task 2'])
+        cli.run(['add', 'Task 3'])
+
+        # Verify all tasks exist
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 3
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['delete', '2'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 2 deleted successfully"
+
+        # Verify only task 2 was deleted
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 2
+        assert tasks[0].id == 1
+        assert tasks[1].id == 3
+
+    def test_delete_acceptance_scenario_1(self):
+        """Test acceptance scenario 1: `python todo.py delete 1` removes task 1 from system."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['delete', '1'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 deleted successfully"
+
+        # Verify the task was removed from the system
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 0
+
+        # Verify the task no longer appears in the list
+        f2 = io.StringIO()
+        with redirect_stdout(f2):
+            exit_code2 = cli.run(['list'])
+        assert exit_code2 == 0
+        list_output = f2.getvalue()
+        assert "Test Task" not in list_output

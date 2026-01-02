@@ -22,7 +22,7 @@ class TodoCLI:
         Args:
             service: Optional TodoService instance. If not provided, a new one will be created.
         """
-        self.service = service if service is not None else TodoService()
+        self.service = service if service is not None else TodoService(storage_file="tasks.json")
 
     def create_parser(self) -> argparse.ArgumentParser:
         """
@@ -109,10 +109,11 @@ class TodoCLI:
         print("-" * 60)
 
         for task in tasks:
-            status = "✓" if task.status == "complete" else "○"
+            # Use ASCII characters to avoid encoding issues on Windows
+            status_display = "C" if task.status == "complete" else "P"  # C = Complete, P = Pending
             title = task.title[:17] + "..." if len(task.title) > 20 else task.title
             description = task.description[:30] + "..." if len(task.description) > 30 else task.description
-            print(f"{task.id:<3} {status:<10} {title:<20} {description}")
+            print(f"{task.id:<3} {status_display:<10} {title:<20} {description}")
 
         return True
 
