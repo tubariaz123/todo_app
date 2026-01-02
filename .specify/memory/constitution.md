@@ -1,55 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.1.0 → 1.0.0
+- Modified principles: [PRINCIPLE_1_NAME] → Spec-First Development, [PRINCIPLE_2_NAME] → Functional Correctness, [PRINCIPLE_3_NAME] → Clean Code Standards, [PRINCIPLE_4_NAME] → Console Interface Focus, [PRINCIPLE_5_NAME] → In-Memory Storage Only
+- Added sections: None
+- Removed sections: None
+- Templates requiring updates: .specify/templates/plan-template.md ✅ updated, .specify/templates/spec-template.md ✅ updated, .specify/templates/tasks-template.md ✅ updated
+- Follow-up TODOs: None
+-->
+# In-Memory Todo Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-First Development
+All features must be defined in specs before implementation. Code must strictly follow approved specs. This ensures clear requirements and reduces rework.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Functional Correctness
+Every feature must work as specified with proper error handling. The application must handle all 5 core operations: Add task, View tasks, Update task details, Delete task, Mark task complete/incomplete.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Clean Code Standards
+Write clean, readable Python code with one responsibility per function and clear separation of logic and CLI interface. Follow Python best practices and maintainability standards.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Console Interface Focus
+The application must provide a clean console-based interface with clear user prompts and readable output. All interactions happen through command-line interface with proper input validation.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### In-Memory Storage Only
+All tasks are stored in memory only with no persistence to external storage. This simplifies the implementation while meeting the functional requirements of the application.
 
-### [PRINCIPLE_6_NAME]
+### Spec-Driven Implementation
+Use Spec-Kit Plus methodology to drive all implementation decisions. Each feature must have a corresponding spec before implementation begins.
 
+## Additional Constraints
+- Python 3.13+ required
+- UV environment management
+- No external services or UI components
+- Console-based interface only
+- In-memory data storage only
+- No persistence to files or databases
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- Features defined in specs before implementation
+- Code reviews must verify compliance with specs
+- All functionality must be testable via CLI
+- Clean separation between business logic and CLI interface
+- Follow Python coding standards and best practices
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution governs all development activities for the In-Memory Todo Console App. All implementations must comply with these principles. Amendments require documentation and approval. All code reviews must verify compliance with these principles and the approved specifications.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-01 | **Last Amended**: 2026-01-01
