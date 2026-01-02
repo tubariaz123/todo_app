@@ -257,3 +257,134 @@ class TestCLIListCommand:
         assert exit_code == 0
         output = f.getvalue().strip()
         assert output == "No tasks found."
+
+
+class TestCLICompleteIncompleteCommand:
+    """Test cases for the 'complete' and 'incomplete' CLI commands."""
+
+    def test_complete_task_exists(self):
+        """Test marking a task as complete."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['complete', '1'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 marked as complete"
+
+        # Verify the task status was updated
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].status == "complete"
+
+    def test_complete_task_not_exists(self):
+        """Test marking as complete a task that doesn't exist."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['complete', '999'])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "Task with ID 999 not found" in error_output
+
+    def test_incomplete_task_exists(self):
+        """Test marking a task as incomplete."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task and mark it as complete
+        cli.run(['add', 'Test Task'])
+        cli.run(['complete', '1'])
+
+        # Verify it's complete
+        tasks = service.get_all_tasks()
+        assert tasks[0].status == "complete"
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['incomplete', '1'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 marked as incomplete"
+
+        # Verify the task status was updated
+        tasks = service.get_all_tasks()
+        assert tasks[0].status == "incomplete"
+
+    def test_incomplete_task_not_exists(self):
+        """Test marking as incomplete a task that doesn't exist."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task first
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stderr(f):
+            exit_code = cli.run(['incomplete', '999'])
+
+        assert exit_code == 1
+        error_output = f.getvalue().strip()
+        assert "Task with ID 999 not found" in error_output
+
+    def test_complete_acceptance_scenario_1(self):
+        """Test acceptance scenario 1: `python todo.py complete 1` changes task 1 status to "complete"."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add a task
+        cli.run(['add', 'Test Task'])
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['complete', '1'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 1 marked as complete"
+
+        # Verify the task status was updated to complete
+        tasks = service.get_all_tasks()
+        assert len(tasks) == 1
+        assert tasks[0].id == 1
+        assert tasks[0].status == "complete"
+
+    def test_incomplete_acceptance_scenario_2(self):
+        """Test acceptance scenario 2: `python todo.py incomplete 2` changes task 2 status to "incomplete"."""
+        service = TodoService()
+        cli = TodoCLI(service)
+
+        # Add two tasks, and mark the second as complete
+        cli.run(['add', 'Task 1'])
+        cli.run(['add', 'Task 2'])
+        cli.run(['complete', '2'])
+
+        # Verify task 2 is complete
+        tasks = service.get_all_tasks()
+        assert tasks[1].status == "complete"
+
+        f = io.StringIO()
+        with redirect_stdout(f):
+            exit_code = cli.run(['incomplete', '2'])
+
+        assert exit_code == 0
+        output = f.getvalue().strip()
+        assert output == "Task 2 marked as incomplete"
+
+        # Verify the task status was updated to incomplete
+        tasks = service.get_all_tasks()
+        assert tasks[1].id == 2
+        assert tasks[1].status == "incomplete"
